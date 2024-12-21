@@ -29,7 +29,7 @@ public class UserService {
 
 
     public List<HighScoreDto> getHighScores(Boolean isFoosball) {
-        List<Played> playedList= isFoosball ?
+        List<Played> playedList = isFoosball ?
                 playedRepository.findByIsFoosballTrue() :
                 playedRepository.findByIsFoosballFalse();
         return calculateTopScoreList(playedList);
@@ -40,7 +40,7 @@ public class UserService {
         Map<Integer, HighScoreDto> userMap = new HashMap<>();
         for (Played played : playedList) {
             Integer userId = played.getUserId();
-            Boolean isWin= played.getIsWin();
+            Boolean isWin = played.getIsWin();
             Integer wins = isWin ? 1 : 0;
             Integer losses = isWin ? 0 : 1;
             Integer totalPlayedGames = 1;
@@ -60,8 +60,7 @@ public class UserService {
         for (Integer key : userMap.keySet()) {
             highScores.add(userMap.get(key));
         }
-        double winPercentageAverage = determineAverageWinPercentage(highScores);
-        sortByWeightedAverage(highScores, winPercentageAverage);
+        sortByWeightedAverage(highScores);
 
         return highScores;
     }
@@ -76,17 +75,11 @@ public class UserService {
         return totalWinPercentage / highScores.size();
     }
 
-    private void sortByWeightedAverage(List<HighScoreDto> highScores, double winPercentageAverage) {
+    private void sortByWeightedAverage(List<HighScoreDto> highScores) {
         for (HighScoreDto highScore : highScores) {
-            highScore.setWeightedRanking(calculatedWeightedRanking(highScore, winPercentageAverage));
+            highScore.setWeightedRanking(highScore.getWins() * 2 - highScore.getLosses());
         }
         highScores.sort(Comparator.comparing(HighScoreDto::getWeightedRanking).reversed());
-    }
-
-    private Double calculatedWeightedRanking(HighScoreDto highScore, double winPercentageAverage) {
-        Integer wins = highScore.getWins();
-        Integer losses = highScore.getLosses();
-       return (wins + 420 * winPercentageAverage) / (wins + losses + 420);
     }
 
     public List<User> getAllUsers() {

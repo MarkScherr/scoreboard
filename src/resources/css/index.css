@@ -68,6 +68,7 @@ body {
     z-index: 15;
     background-color: rgba(255, 255, 255, 0.5);
     border-color: #ff0000;
+    padding-bottom: 10px;
 }
 
 select {
@@ -87,12 +88,12 @@ select option {
     color: white; /* White text color */
     font-family: 'Press Start 2P', cursive;
     font-size: 1rem;
+    padding-bottom: 10px;
 }
 
-/* Focus state for better user experience */
 select:focus {
-    border-color: #ff0000; /* Change border to Christmas red on focus */
-    outline: none; /* Remove default focus outline */
+    border-color: #ff0000;
+    outline: none;
 }
 
 .select2-search__field {
@@ -108,4 +109,23 @@ select:focus {
 
 .col-sm-6 {
     background-image: url("../img/garland.png");
+}
+
+.score {
+    height: 6in;
+}
+
+.score-input {
+    font-size: 190px;
+    background-color: red;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+   opacity: 1;
 }

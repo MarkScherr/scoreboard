@@ -11,9 +11,15 @@ function emptyShuffle() {
 
 function addShuffleStartButton() {
     $('#bottomShuffleDiv').append(`
-            <button id="shuffleStartButton" type="button" class="btn btn-lg btn-success" onClick=linkClick(this.id)>
-                START GAME
-            </button>
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4">
+                <button id="shuffleStartButton" type="button" class="btn btn-lg btn-success" onClick=linkClick(this.id)>
+                     START GAME
+                </button>
+            </div>
+            <div class="col-md-4"></div>
+        </div>
     `);
 }
 function shuffleStartAction() {
