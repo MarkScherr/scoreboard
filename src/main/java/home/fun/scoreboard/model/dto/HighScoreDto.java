@@ -10,5 +10,5 @@ public class HighScoreDto {
     private Integer wins;
     private Integer losses;
     private Integer totalPlayedGames;
-    private Integer weightedRanking;
+    private Double weightedRanking;
 }

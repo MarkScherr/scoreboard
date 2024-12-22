@@ -65,21 +65,22 @@ public class UserService {
         return highScores;
     }
 
-    private double determineAverageWinPercentage(List<HighScoreDto> highScores) {
-        double averageWinPercentage = 0.0;
-        double totalWinPercentage = 0.0;
-        for (HighScoreDto highScoreDto : highScores) {
-            Integer wins = highScoreDto.getWins();
-            totalWinPercentage = (double) wins / (wins + highScoreDto.getLosses()) + totalWinPercentage;
-        }
-        return totalWinPercentage / highScores.size();
-    }
-
     private void sortByWeightedAverage(List<HighScoreDto> highScores) {
+        int maxGames = highScores.stream()
+                .max(Comparator.comparingInt(HighScoreDto::getTotalPlayedGames))
+                .get()
+                .getTotalPlayedGames();
         for (HighScoreDto highScore : highScores) {
-            highScore.setWeightedRanking(highScore.getWins() * 2 - highScore.getLosses());
+            highScore.setWeightedRanking(calculateWeightedRanking(highScore, maxGames));
         }
         highScores.sort(Comparator.comparing(HighScoreDto::getWeightedRanking).reversed());
+    }
+
+    private double calculateWeightedRanking(HighScoreDto highScore, int maxGames) {
+        double wins = (double) highScore.getWins();
+        double losses = (double) highScore.getLosses();
+        double totalGames = wins + losses;
+        return wins / totalGames * (1 + (totalGames / maxGames));
     }
 
     public List<User> getAllUsers() {
