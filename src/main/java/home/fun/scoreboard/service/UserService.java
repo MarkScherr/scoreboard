@@ -66,21 +66,14 @@ public class UserService {
     }
 
     private void sortByWeightedAverage(List<HighScoreDto> highScores) {
-        int maxGames = highScores.stream()
-                .max(Comparator.comparingInt(HighScoreDto::getTotalPlayedGames))
-                .get()
-                .getTotalPlayedGames();
         for (HighScoreDto highScore : highScores) {
-            highScore.setWeightedRanking(calculateWeightedRanking(highScore, maxGames));
+            highScore.setWeightedRanking(calculateWeightedRanking(highScore));
         }
         highScores.sort(Comparator.comparing(HighScoreDto::getWeightedRanking).reversed());
     }
 
-    private double calculateWeightedRanking(HighScoreDto highScore, int maxGames) {
-        double wins = (double) highScore.getWins();
-        double losses = (double) highScore.getLosses();
-        double totalGames = wins + losses;
-        return wins / totalGames * (1 + (totalGames / maxGames));
+    private double calculateWeightedRanking(HighScoreDto highScore) {
+        return highScore.getWins() + highScore.getTotalPlayedGames();
     }
 
     public List<User> getAllUsers() {

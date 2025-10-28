@@ -11,7 +11,7 @@ function addScoreBoard(isFoosball) {
                 currentMap = new Map();
                 currentMap.set('userName', type.userName);
                 currentMap.set('wins', type.wins);
-                currentMap.set('losses', type.losses);
+                currentMap.set('weightedRanking', type.weightedRanking);
 //                if (highScores.length <= TOP_SCORE_MAXIMUM) {
                     highScores.push(currentMap);
 //                }
@@ -29,6 +29,8 @@ function updateHighScoreDisplay(highScores, list) {
     highScores.forEach((map) => {
         console.log(map.get('userName'));
         index++;
-        highScoreList.append('<li><h3>' + index + '. '+ map.get('userName') + ' (' + map.get('wins') + ' - ' + map.get('losses') + ')</h3></li>');
+        highScoreList.append(
+            '<li><h3>' + index + '. '+ map.get('userName') + ': ' +
+            map.get('weightedRanking') + ' points</h3></li>');
     });
 }

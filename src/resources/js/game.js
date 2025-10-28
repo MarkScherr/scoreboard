@@ -77,7 +77,7 @@ function setupPlayerSelection(isFoosball, isPlayerOne) {
                     '<div class="col-md-4" id="' + game + 'ExitButton">' +
                         '<button id="' + game + 'CancelSelectButton" type="button" class="btn btn-lg ' +
                         'btn-block btn-danger" onClick=linkClick(this.id)>EXIT</button>' +
-                    '</div>'
+                    '</div>' +
                     '<div class="col-md-4"></div>' +
                 '</div>'
            );

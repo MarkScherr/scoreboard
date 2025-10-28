@@ -112,11 +112,11 @@ select:focus {
 }
 
 .score {
-    height: 6in;
+    height: 3in;
 }
 
 .score-input {
-    font-size: 190px;
+    font-size: 160px;
     background-color: red;
     color: white;
     border: 1px solid white;
