@@ -4,11 +4,17 @@
 }
 
 body {
+    background: url("../img/hallow.png") no-repeat center center fixed;
     margin: 0;
-    background-color: black;
-    color: white;
+    background-color: #000;
+    background-size: cover;
+    color: #f8f8f8;
     font-family: 'scoreboard';
+    overflow: hidden;
+    animation: flickerBody 8s infinite alternate;
 }
+
+/* ======= SPOOKY THEMES ======= */
 
 .half-screen {
     height: 100vh;
@@ -19,26 +25,48 @@ body {
     font-weight: bold;
     text-transform: uppercase;
     text-align: center;
-    color: white;
-    border: 8px white;
+    color: #ff7518; /* Pumpkin orange */
+    border: 8px groove #8b0000; /* Blood-red groove */
+    box-shadow: 0 0 30px #8b0000, inset 0 0 50px #330000;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
 }
+
+/* Backgrounds */
 .left-half {
-    background: url('https://example.com/christmas-backdrop1.jpg') no-repeat center center/cover; /* Replace with Christmas-themed backdrop URL */
+    background: url('https://images.unsplash.com/photo-1508264165352-258859e62245?auto=format&fit=crop&w=1800&q=80')
+        no-repeat center center/cover;
 }
 
 .right-half {
-    background: url('https://example.com/christmas-backdrop2.jpg') no-repeat center center/cover; /* Replace with a second Christmas-themed backdrop URL */
-    border-left: 2px solid white;
+    background: url('https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=1800&q=80')
+        no-repeat center center/cover;
+    border-left: 4px solid #8b0000;
 }
 
+/* Semi-transparent overlay (foggy look but not blocking clicks) */
+.half-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    pointer-events: none; /* ✅ Don't block button clicks */
+    z-index: 0;
+}
+
+/* Title */
 .half-screen h1 {
     font-size: 7vh;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #ff0000; /* Christmas red */
-    border: 4px solid #00ff00; /* Christmas green */
-    z-index: 10;
-    width: 100%; /* Expand the h1 to full width */
+    color: #ff3300;
+    text-shadow: 0 0 15px #ff3300, 0 0 40px #990000;
+    border: 4px double #ff7518;
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 100%;
     padding: 10px 0;
+    z-index: 2; /* above overlay */
+    animation: textFlicker 3s infinite;
 }
 
 .players {
@@ -46,9 +74,11 @@ body {
     height: 20em;
     overflow: hidden;
     padding-top: 20px;
-    z-index: 0;
-    animation: autoScrolling 5s linear infinite;
-    background-color: rgba(34, 139, 34, 0.2);
+    z-index: 1;
+    animation: mistPulse 6s ease-in-out infinite;
+    background: rgba(34, 0, 0, 0.6);
+    border-top: 2px dashed #ff3300;
+    border-bottom: 2px dashed #ff3300;
 }
 
 .players ul {
@@ -61,71 +91,110 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 69, 0, 0.15);
+    color: #ffa500;
 }
 
+/* Buttons */
 .btn-success {
-    z-index: 15;
-    background-color: rgba(255, 255, 255, 0.5);
-    border-color: #ff0000;
-    padding-bottom: 10px;
+    z-index: 5; /* ✅ above overlay fog */
+    position: relative;
+    background-color: rgba(50, 0, 0, 0.9);
+    border: 2px solid #ff3300;
+    color: #ff7518;
+    box-shadow: 0 0 10px #ff3300;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
+.btn-success:hover {
+    background-color: #ff3300;
+    color: black;
+    box-shadow: 0 0 25px #ff7518, 0 0 50px #ff3300;
+    cursor: pointer;
+}
+
+/* Dropdowns */
 select {
-    background-color: black; /* Set dropdown menu background to black */
-    color: white; /* Text color for visibility */
-    border: 2px solid #00ff00; /* Christmas green border for dropdown */
+    background-color: #0b0000;
+    color: #ff7518;
+    border: 2px solid #ff3300;
     padding: 5px;
     font-size: 1rem;
     font-family: 'scoreboard';
-    border-radius: 5px; /* Optional: rounded edges */
-    outline: none; /* Remove the default outline */
+    border-radius: 5px;
+    outline: none;
+    text-shadow: 0 0 5px #ff7518;
+    z-index: 2;
+    position: relative;
 }
 
-/* Style the dropdown options */
 select option {
-    background-color: black; /* Black background for the dropdown options */
-    color: white; /* White text color */
-    font-family: 'Press Start 2P', cursive;
+    background-color: #000;
+    color: #ff7518;
+    font-family: 'scoreboard';
     font-size: 1rem;
-    padding-bottom: 10px;
 }
 
 select:focus {
     border-color: #ff0000;
-    outline: none;
+    box-shadow: 0 0 10px #ff0000;
 }
 
-.select2-search__field {
-    background: black;
-  }
-.select2-container select2-container--bootstrap select2-container--open {
-    background: black;
-}
-
-.select2-results {
-    background: black;
-}
-
+/* Decorative elements */
 .col-sm-6 {
-    background-image: url("../img/garland.png");
+    background-image: url("https://pngimg.com/uploads/spider_web/spider_web_PNG38.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
 }
 
+/* Score display */
 .score {
     height: 3in;
 }
 
 .score-input {
     font-size: 160px;
-    background-color: red;
-    color: white;
-    border: 1px solid white;
-    border-radius: 5px;
+    background-color: #330000;
+    color: #ff3300;
+    border: 3px solid #ff7518;
+    border-radius: 10px;
     padding-bottom: 10px;
     text-align: center;
+    text-shadow: 0 0 20px #ff0000, 0 0 50px #660000;
+    box-shadow: inset 0 0 25px #ff0000;
+    animation: scoreGlow 4s infinite alternate;
 }
 
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
    opacity: 1;
+}
+
+/* ======= ANIMATIONS ======= */
+
+@keyframes textFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes flickerBody {
+  0%, 100% { background-color: #000; }
+  50% { background-color: #0a0000; }
+}
+
+@keyframes mistPulse {
+  0%, 100% { background-color: rgba(34, 0, 0, 0.6); }
+  50% { background-color: rgba(10, 0, 0, 0.9); }
+}
+
+@keyframes scoreGlow {
+  from { box-shadow: 0 0 10px #ff3300, inset 0 0 20px #330000; }
+  to { box-shadow: 0 0 35px #ff7518, inset 0 0 50px #990000; }
 }
