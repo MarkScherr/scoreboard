@@ -40,28 +40,21 @@ body {
     width: 100%; /* Expand the h1 to full width */
     padding: 10px 0;
 }
-
-.players {
+.players-container {
     position: relative;
-    height: 20em;
-    overflow: hidden;
-    padding-top: 20px;
-    z-index: 0;
-    animation: autoScrolling 5s linear infinite;
-    background-color: rgba(34, 139, 34, 0.2);
+    height: 20em;       /* visible area */
+    overflow: hidden;   /* hide overflowing text */
+    width: 100%;
+    padding-bottom: 30%;
+
 }
 
-.players ul {
+.players-container ul {
     list-style: none;
     padding: 0;
     margin: 0;
-    animation: autoScrolling 15s linear 1s infinite;
-    transform: translateY(100%);
-    position: absolute;
+    position: relative;
     top: 0;
-    left: 0;
-    width: 100%;
-    background-color: rgba(255, 255, 255, 0.5);
 }
 
 .btn-success {
@@ -109,6 +102,7 @@ select:focus {
 
 .col-sm-6 {
     background-image: url("../img/garland.png");
+    z-index: 500;
 }
 
 .score {
@@ -129,3 +123,49 @@ input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
    opacity: 1;
 }
+
+.snow-container {
+    pointer-events: none; /* Snow does not block clicks */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; /* Always on top */
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -2em;
+    color: white;
+    font-size: 1.5em;
+    opacity: 0.8;
+    user-select: none;
+    animation: fall 10s linear infinite;
+}
+
+/* Falling vertically */
+@keyframes fall {
+    0% { transform: translateY(-2em); }
+    100% { transform: translateY(110vh); }
+}
+
+/* Swaying left/right */
+@keyframes sway {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(20px); }
+    100% { transform: translateX(-20px); }
+}
+
+/* Random positions and speed for snowflakes */
+.snowflake:nth-child(1) { left: 5%;  animation-duration: 10s, 3s; font-size: 7em; }
+.snowflake:nth-child(2) { left: 15%; animation-duration: 12s, 4s; font-size: 1.2em; }
+.snowflake:nth-child(3) { left: 25%; animation-duration: 8s, 3.5s; font-size: 3.9em; }
+.snowflake:nth-child(4) { left: 35%; animation-duration: 15s, 5s; font-size: 1.3em; }
+.snowflake:nth-child(5) { left: 45%; animation-duration: 9s, 4s; font-size: 2em; }
+.snowflake:nth-child(6) { left: 55%; animation-duration: 11s, 3.5s; font-size: 4.1em; }
+.snowflake:nth-child(7) { left: 65%; animation-duration: 13s, 4.5s; font-size: 1.2em; }
+.snowflake:nth-child(8) { left: 75%; animation-duration: 14s, 5s; font-size: 2.9em; }
+.snowflake:nth-child(9) { left: 85%; animation-duration: 12s, 4.5s; font-size: 1.3em; }
+.snowflake:nth-child(10){ left: 95%; animation-duration: 16s, 5s; font-size: 1em; }
