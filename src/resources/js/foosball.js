@@ -69,8 +69,8 @@ function foosballCancelGameAction() {
 }
 
 function submitFoosballScoresAction() {
-    let playerOneScore = $("#playerOneFoosballScore").val();
-    let playerTwoScore = $("#playerTwoFoosballScore").val();
+    let playerOneScore = $("#playerOneFoosballScore").text();
+    let playerTwoScore = $("#playerTwoFoosballScore").text();
     console.log(playerOneScore + ' <-1  2-> ' + playerTwoScore)
     if (playerOneScore === playerTwoScore || (playerOneScore != 10 && playerTwoScore != 10)) {
         alert("This is an invalid score for Foosball.  Score to 10 and then the game is over.  There can be no tie!");

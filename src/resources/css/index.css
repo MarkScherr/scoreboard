@@ -1,52 +1,188 @@
+/* --- Scoreboard Font --- */
 @font-face {
-    font-family: 'scoreboard';
-    src: url('scoreboard.ttf');
+    font-family: 'ScoreboardFont';
+    src: url('scoreboard.ttf'); /* Your custom scoreboard font */
 }
 
 body {
     margin: 0;
-    background-color: black;
-    color: white;
-    font-family: 'scoreboard';
+    background-color: #1b3a1b; /* Dark baseball field green */
+    font-family: 'ScoreboardFont', sans-serif;
+    color: #fff;
 }
 
+/* --- Half Screen Layout --- */
 .half-screen {
     height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 4vh;
+    justify-content: flex-start;
+    font-size: 3vh;
     font-weight: bold;
     text-transform: uppercase;
     text-align: center;
-    color: white;
-    border: 8px white;
-}
-.left-half {
-    background: url('https://example.com/christmas-backdrop1.jpg') no-repeat center center/cover; /* Replace with Christmas-themed backdrop URL */
-}
-
-.right-half {
-    background: url('https://example.com/christmas-backdrop2.jpg') no-repeat center center/cover; /* Replace with a second Christmas-themed backdrop URL */
-    border-left: 2px solid white;
+    background-color: #114411; /* Deep green background for baseball field feel */
+    border-right: 6px solid #7a5230; /* Wood border effect */
+    padding-top: 1rem;
+    box-sizing: border-box;
 }
 
+.left-half, .right-half {
+    background-image: url('../img/wood-background.jpg'); /* Wooden texture background */
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- Headers --- */
 .half-screen h1 {
-    font-size: 7vh;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #ff0000; /* Christmas red */
-    border: 4px solid #00ff00; /* Christmas green */
-    z-index: 10;
-    width: 100%; /* Expand the h1 to full width */
-    padding: 10px 0;
+    font-size: 6vh;
+    color: #ffd700; /* Golden yellow like old scoreboard letters */
+    text-shadow: 2px 2px 0 #000; /* Slight shadow for depth */
+    margin-bottom: 1rem;
+    border-bottom: 4px solid #7a5230; /* Wooden board underline */
+    padding-bottom: 0.5rem;
+    width: 90%;
 }
+
+/* --- Player Score Areas --- */
+.player-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.player-score h3 {
+    font-size: 4vh;
+    margin-bottom: 0.5rem;
+    color: #ffd700;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.score-display {
+    width: 120px;
+    height: 120px;
+    background-color: #7a5230; /* Wooden tile background */
+    border: 4px solid #ffd700; /* Golden outline */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    color: #fff;
+    box-shadow: inset 0 0 8px #00000050, 0 4px 6px #00000080;
+    user-select: none;
+}
+
+/* --- Tile Pool --- */
+.tile-pool {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+    gap: 10px;
+}
+
+.tile {
+    width: 60px;
+    height: 60px;
+    background-color: #7a5230; /* Wooden tile look */
+    border: 2px solid #ffd700;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: grab;
+    box-shadow: inset 0 0 6px #00000050, 0 2px 3px #00000080;
+    transition: transform 0.2s;
+}
+
+.tile:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+/* --- Complete Game Button --- */
+.btn-success {
+    background-color: #ffd700;
+    color: #114411;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border: 2px solid #7a5230;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    text-transform: uppercase;
+    box-shadow: 0 3px 6px #00000070;
+    margin-top: 1rem;
+}
+
+.btn-success:hover {
+    background-color: #ffea70;
+}
+
+/* --- Scoreboard Container --- */
+.scoreboard-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* --- Select Boxes (if used) --- */
+select {
+    background-color: rgba(0, 0, 0, 0.7); /* semi-transparent black for readability */
+    color: #ffd700; /* golden font */
+    border: 2px solid #7a5230; /* wooden border */
+    padding: 0.5rem;
+    font-size: 1rem;
+    font-family: 'ScoreboardFont';
+    border-radius: 5px;
+    outline: none;
+}
+
+select option {
+    background-color: #114411; /* dark green field background */
+    color: #ffd700;
+    font-family: 'ScoreboardFont';
+}
+
+.select2-container--bootstrap .select2-selection--multiple,
+.select2-container--bootstrap .select2-selection--single {
+    background-color: rgba(0,0,0,0.7); /* semi-transparent background */
+    color: #ffd700;
+    border: 2px solid #7a5230;
+}
+
+.select2-dropdown {
+    background-color: rgba(0,0,0,0.85); /* solid dropdown background */
+    color: #ffd700;
+}
+
+.select2-results__option {
+    background-color: #114411;
+    color: #ffd700;
+}
+
+.select2-results__option--highlighted {
+    background-color: #7a5230; /* highlight option on hover */
+    color: #fff;
+}
+
+.select2-search__field {
+    background-color: rgba(0,0,0,0.7);
+    color: #ffd700;
+}
+
+/* --- Scrollable Player Container (if used) --- */
 .players-container {
     position: relative;
-    height: 20em;       /* visible area */
-    overflow: hidden;   /* hide overflowing text */
+    height: 18em;
+    overflow: hidden;
     width: 100%;
-    padding-bottom: 30%;
-
+    padding-bottom: 20%;
 }
 
 .players-container ul {
@@ -56,116 +192,3 @@ body {
     position: relative;
     top: 0;
 }
-
-.btn-success {
-    z-index: 15;
-    background-color: rgba(255, 255, 255, 0.5);
-    border-color: #ff0000;
-    padding-bottom: 10px;
-}
-
-select {
-    background-color: black; /* Set dropdown menu background to black */
-    color: white; /* Text color for visibility */
-    border: 2px solid #00ff00; /* Christmas green border for dropdown */
-    padding: 5px;
-    font-size: 1rem;
-    font-family: 'scoreboard';
-    border-radius: 5px; /* Optional: rounded edges */
-    outline: none; /* Remove the default outline */
-}
-
-/* Style the dropdown options */
-select option {
-    background-color: black; /* Black background for the dropdown options */
-    color: white; /* White text color */
-    font-family: 'Press Start 2P', cursive;
-    font-size: 1rem;
-    padding-bottom: 10px;
-}
-
-select:focus {
-    border-color: #ff0000;
-    outline: none;
-}
-
-.select2-search__field {
-    background: black;
-  }
-.select2-container select2-container--bootstrap select2-container--open {
-    background: black;
-}
-
-.select2-results {
-    background: black;
-}
-
-.col-sm-6 {
-    background-image: url("../img/garland.png");
-    z-index: 500;
-}
-
-.score {
-    height: 3in;
-}
-
-.score-input {
-    font-size: 160px;
-    background-color: red;
-    color: white;
-    border: 1px solid white;
-    border-radius: 5px;
-    padding-bottom: 10px;
-    text-align: center;
-}
-
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-   opacity: 1;
-}
-
-.snow-container {
-    pointer-events: none; /* Snow does not block clicks */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 9999; /* Always on top */
-    overflow: hidden;
-}
-
-.snowflake {
-    position: absolute;
-    top: -2em;
-    color: white;
-    font-size: 1.5em;
-    opacity: 0.8;
-    user-select: none;
-    animation: fall 10s linear infinite;
-}
-
-/* Falling vertically */
-@keyframes fall {
-    0% { transform: translateY(-2em); }
-    100% { transform: translateY(110vh); }
-}
-
-/* Swaying left/right */
-@keyframes sway {
-    0% { transform: translateX(0); }
-    50% { transform: translateX(20px); }
-    100% { transform: translateX(-20px); }
-}
-
-/* Random positions and speed for snowflakes */
-.snowflake:nth-child(1) { left: 5%;  animation-duration: 10s, 3s; font-size: 7em; }
-.snowflake:nth-child(2) { left: 15%; animation-duration: 12s, 4s; font-size: 1.2em; }
-.snowflake:nth-child(3) { left: 25%; animation-duration: 8s, 3.5s; font-size: 3.9em; }
-.snowflake:nth-child(4) { left: 35%; animation-duration: 15s, 5s; font-size: 1.3em; }
-.snowflake:nth-child(5) { left: 45%; animation-duration: 9s, 4s; font-size: 2em; }
-.snowflake:nth-child(6) { left: 55%; animation-duration: 11s, 3.5s; font-size: 4.1em; }
-.snowflake:nth-child(7) { left: 65%; animation-duration: 13s, 4.5s; font-size: 1.2em; }
-.snowflake:nth-child(8) { left: 75%; animation-duration: 14s, 5s; font-size: 2.9em; }
-.snowflake:nth-child(9) { left: 85%; animation-duration: 12s, 4.5s; font-size: 1.3em; }
-.snowflake:nth-child(10){ left: 95%; animation-duration: 16s, 5s; font-size: 1em; }

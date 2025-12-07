@@ -73,12 +73,12 @@ function setupPlayerSelection(isFoosball, isPlayerOne) {
             const game = isFoosball ? 'foosball' : 'shuffle';
             sportDiv.append(
                 '<div class="row">' +
-                    '<div class="col-md-4"></div>' +
-                    '<div class="col-md-4" id="' + game + 'ExitButton">' +
+                    '' +
+                    '<div class="col-md-12" id="' + game + 'ExitButton">' +
                         '<button id="' + game + 'CancelSelectButton" type="button" class="btn btn-lg ' +
                         'btn-block btn-danger" onClick=linkClick(this.id)>EXIT</button>' +
                     '</div>' +
-                    '<div class="col-md-4"></div>' +
+                    '' +
                 '</div>'
            );
             setupSearchBox(isFoosball, isPlayerOne);
@@ -234,55 +234,105 @@ function addPlayersPlaying(isFoosball) {
     let playerTwo = isFoosball ?
         FOOSBALL_PLAYER_TWO.values().next().value :
         SHUFFLE_PLAYER_TWO.values().next().value;
+
     centerDiv.empty();
     bottomDiv.empty();
-    centerDiv.append(
-    '<div class="row">' +
-        '<div class="col-md-4"></div>' +
-        '<div class="col-md-4">' +
-            '<h3 class="text-center">' + playerOne + '</h3>' +
-        '</div>' +
-        '<div class="col-md-4"></div>' +
-    '</div>' +
-    '<div class="row">' +
-        '<div class="col-md-4"></div>' +
-        '<div class="col-md-4 input-group score">' +
-            '<input type="number" class="form-control score-input" id="' + playerOneScoreId + '" inputmode="numeric">' +
-        '</div>' +
-        '<div class="col-md-4"></div>' +
-    '</div>' +
-    '<div class="row">' +
-        '<div class="col-md-4"></div>' +
-        '<div class="col-md-4">' +
-            '<h3 class="text-center">' + playerTwo + '</h3>' +
-        '</div>' +
-        '<div class="col-md-4"></div>' +
-    '</div>' +
-    '<div class="row">' +
-        '<div class="col-md-4"></div>' +
-        '<div class="col-md-4 input-group score">' +
-            '<input type="number" class="form-control score-input" id="' + playerTwoScoreId + '" inputmode="numeric">' +
-        '</div>' +
-        '<div class="col-md-4"></div>' +
-    '</div>' +
-    '<div class="row">' +
-        '<div class="col-md-12 text-center">' +
-            '<button class="btn btn-lg btn-block btn-success" type="button" id="' + submitButtonId +
-                '" onClick=linkClick(this.id)>Complete Game' +
-            '</button>' +
-        '</div>' +
-    '</div>'
-    );
 
-    bottomDiv.append(
-    '<div class="row">' +
-        '<div class="col-md-12" id="' + game + 'ExitButton">' +
-            '<button id="' + game + 'CancelSelectButton" type="button" class="btn btn-lg btn-block btn-danger" ' +
-                'onClick=linkClick(this.id)>EXIT</button>' +
-        '</div>' +
-    '</div>'
-    );
+    // Build scoreboard container
+    const scoreboardHtml = `
+        <div class="scoreboard-container">
+            <div class="player-score" id="playerOneScoreArea">
+                <h3>${playerOne}</h3>
+                <div class="score-display" id="${playerOneScoreId}">
+                0
+                </div>
+            </div>
+            <div class="player-score" id="playerTwoScoreArea">
+                <h3>${playerTwo}</h3>
+                <div class="score-display" id="${playerTwoScoreId}">
+                0
+                </div>
+            </div>
+            <div class="tile-pool">
+                ${Array.from({length: 10}, (_, i) =>
+                    `<div class="tile" draggable="true" data-value="${i+1}">${i+1}</div>`
+                ).join('')}
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-warning mb-3" id="eraserToggleBtn">
+                        Eraser OFF
+                    </button>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-lg btn-block btn-success" type="button" id="${submitButtonId}"
+                        onClick="linkClick(this.id)">Complete Game
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    centerDiv.append(scoreboardHtml);
+
+    // Setup drag & drop for tiles
+    setupDragAndDropScoreboard();
+    document.getElementById("eraserToggleBtn").addEventListener("click", () => {
+        eraserMode = !eraserMode;
+
+        const btn = document.getElementById("eraserToggleBtn");
+
+        if (eraserMode) {
+            btn.textContent = "Eraser ON";
+            btn.classList.remove("btn-warning");
+            btn.classList.add("btn-danger");
+
+            // Visual feedback: tiles turn red
+            document.querySelectorAll(".tile").forEach(tile => {
+                tile.classList.add("tile-eraser");
+            });
+        } else {
+            btn.textContent = "Eraser OFF";
+            btn.classList.remove("btn-danger");
+            btn.classList.add("btn-warning");
+
+            document.querySelectorAll(".tile").forEach(tile => {
+                tile.classList.remove("tile-eraser");
+            });
+        }
+    });
 }
+let eraserMode = false;
+// Drag & drop handler
+function setupDragAndDropScoreboard() {
+    const tiles = document.querySelectorAll('.tile');
+    const scoreDisplays = document.querySelectorAll('.score-display');
+
+    tiles.forEach(tile => {
+        tile.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', tile.dataset.value);
+        });
+    });
+
+    scoreDisplays.forEach(scoreDisplay => {
+        scoreDisplay.addEventListener('dragover', e => e.preventDefault());
+
+        scoreDisplay.addEventListener('drop', e => {
+            e.preventDefault();
+            let value = parseInt(e.dataTransfer.getData('text/plain'));
+            if (eraserMode) {
+                value = value * -1;
+            }
+            const raw = scoreDisplay.textContent.trim();
+            const currentScore = raw === "" || isNaN(parseInt(raw)) ? 0 : parseInt(raw);
+
+            scoreDisplay.textContent = currentScore + value;
+        });
+    });
+}
+
 
 function postScores(playerOneMap, playerOneScore, playerTwoMap, playerTwoScore, isFoosball) {
      let data = JSON.stringify([
